@@ -1,7 +1,7 @@
 import React from 'react'
 
 const Feature = () => {
-      const cards = [
+    const cards = [
         {
             id: 1,
             image: "https://assets.prebuiltui.com/images/components/feature-sections/ai-avatar-image1.png",
@@ -26,6 +26,7 @@ const Feature = () => {
             title: 'AI Image Upscaler',
             description: 'Upscale your low quality image to make it in high quality.',
         },
+        
     ]
     return (
         <>

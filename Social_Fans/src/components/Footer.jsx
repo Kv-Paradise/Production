@@ -94,8 +94,8 @@ const Footer = () => {
                                 </div>
                             </div>
 
-                            <div className="max-w-7xl mx-auto mt-12 pt-4 border-t border-neutral-700 flex justify-between items-center">
-                                <p className="text-neutral-400 text-sm">© 2026 PrebuiltUI Design</p>
+                            <div className="max-w-7xl mx-auto mt-12 pt-4 border-t border-neutral-700 flex justify-center items-center">
+                                {/* <p className="text-neutral-400 text-sm">© 2026 PrebuiltUI Design</p> */}
                                 <p className='text-sm text-neutral-400'>All right reserved.</p>
                             </div>
                             <div className="relative">
