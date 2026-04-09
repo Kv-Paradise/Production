@@ -50,7 +50,8 @@ const Hero = () => {
                             <a href="#" onClick={() => setMobileOpen(false)} className="text-white/70 hover:text-white/80">Home</a>
                             <a href="#" onClick={() => setMobileOpen(false)} className="text-white/70 hover:text-white/80">Marketplace</a>
                             <a href="#" to={user ? "/messages" : "#"} onClick={() => user ? scrollIntoView(0, 0) : openSignIn()} className="text-white/70 hover:text-white/80">Messages</a>
-                            <a href="#" onClick={() => setMobileOpen(false)} className="text-white/70 hover:text-white/80 mr-6">My listings</a>
+                            <a href="#" to={user ? "/my-listings" : "#"} onClick={() => user ? scrollIntoView(0, 0) : openSignIn()} className="text-white/70 hover:text-white/80">My listing</a>
+                            {/* <a href="#" onClick={() => setMobileOpen(false)} className="text-white/70 hover:text-white/80 mr-6">My listings</a> */}
 
                             <button id="close-menu" onClick={() => setMobileOpen(false)} className="md:hidden bg-gray-900 hover:bg-gray-800 text-white p-2 rounded-md aspect-square font-medium transition">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
