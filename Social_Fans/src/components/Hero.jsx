@@ -60,8 +60,8 @@ const Hero = () => {
                                 </svg>
                             </button>
                             {!user ? (
-                                <div className='p-[0.5px] rounded-full bg-linear-to-r from-white to-[#999999]/0' >
-                                <button onClick={openSignIn} className="hidden md:flex items-center gap-2 bg-[#A6FF5D] text-gray-800 font-medium px-5 py-2.5 rounded-full text-sm transition cursor-pointer group">
+                                <div className='p-[0.5px] rounded-full bg-linear-to-r to-[#999999]/0' >
+                                <button onClick={openSignIn} className="flex items-right gap-2 bg-[#A6FF5D] text-gray-800 font-medium px-5 py-2.5 rounded-full text-sm transition cursor-pointer group">
                                     <svg width="14" height="15" viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11.795.605v2.593m1.245-1.296h-2.488M1.845 13.565c.687 0 1.244-.58 1.244-1.296s-.557-1.296-1.244-1.296-1.244.58-1.244 1.296.557 1.296 1.244 1.296M6.209 1.13a.65.65 0 0 1 .214-.379.61.61 0 0 1 .795 0 .66.66 0 0 1 .214.38l.653 3.601c.047.256.166.492.343.676s.403.309.649.357l3.456.681a.62.62 0 0 1 .364.223.665.665 0 0 1 0 .828.62.62 0 0 1-.364.223l-3.456.681a1.23 1.23 0 0 0-.65.358c-.176.184-.295.42-.342.675l-.653 3.602a.65.65 0 0 1-.214.38.61.61 0 0 1-.795 0 .65.65 0 0 1-.214-.38l-.654-3.602a1.3 1.3 0 0 0-.342-.675 1.23 1.23 0 0 0-.649-.358l-3.456-.68a.62.62 0 0 1-.365-.224.665.665 0 0 1 0-.828.62.62 0 0 1 .365-.223l3.456-.68c.246-.05.472-.174.649-.358s.296-.42.342-.676z" stroke="#1e2939" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
                                     <div className="relative overflow-hidden px-1">
                                         <span className="block transition-transform duration-200 group-hover:-translate-y-full">
@@ -72,7 +72,6 @@ const Hero = () => {
                                         </span>
                                     </div>
                                 </button>
-                                <MenuIcon onClick={ () => setmenuopen(true)} className='sm:hidden' />
                             </div>
                             ):(
                                 <UserButton />
