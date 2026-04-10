@@ -41,12 +41,12 @@ const Feature = () => {
 
             <div className="bg-[#FAFAFA] py-7 px-4 flex flex-col items-center">
                 <div className="text-center mb-15">
-                    {/* <h1 className="text-[40px] font-medium text-slate-900 mb-4">
+                    <h1 className="text-[40px] font-medium text-slate-900 mb-4">
                         Explore what you can build
-                    </h1> */}
-                    {/* <p className="text-base text-slate-600 max-w-md leading-relaxed">
+                    </h1>
+                    <p className="text-base text-slate-600 max-w-md leading-relaxed">
                         Production-ready AI tools and software designed to speed up your workflow.
-                    </p> */}
+                    </p>
                 </div>
 
                 <div className="flex flex-wrap items-center justify-center gap-6 max-w-6xl w-full">
