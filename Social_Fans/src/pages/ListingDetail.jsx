@@ -1,6 +1,8 @@
-import React, { useEffect } from 'react' // Icons
+import React, { useEffect } from 'react'
 
 const ListingDetails = () => {
+
+  const dispatch = useDispatch()
 
   const navigate = useNavigate()
   const currency = import.meta.env.VITE_CURRENCY || 'Dollors';
@@ -21,7 +23,7 @@ const ListingDetails = () => {
 
   }
   const loadChatbox = () => {
-    
+    dispatch(setChat({listing: listing}))
   }
 
   useEffect(()=>{
