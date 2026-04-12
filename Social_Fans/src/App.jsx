@@ -9,10 +9,13 @@ import Myorder from './pages/Myorder'
 import ListingDetail from './pages/ListingDetail'
 import Loading from './pages/Loading'
 import { Show, SignInButton, SignUpButton, UserButton } from '@clerk/react'
+import { useLocation } from 'react-router-dom'
 
 const App = () => {
+  const location = useLocation();
   return (
     <div>
+      (!location.pathname.includes('/loading')) && <Navbar />
       <Routes>
         <Route path='/' element={<Home />} />
         <Route path='/marketplace' element={<Marketplace />} />
