@@ -97,7 +97,6 @@ const Hero = () => {
                         </button>
                     </div>
                 </nav>
-
                 <div className="rainbow relative z-0 bg-white/15 overflow-hidden p-px flex items-center justify-center rounded-full transition duration-300 active:scale-100 mt-28 md:mt-32">
                     <button className="flex items-center justify-center gap-3 pl-4 pr-6 py-3 text-white rounded-full font-medium bg-gray-900/80 backdrop-blur">
                         <div className="relative flex size-3.5 items-center justify-center">

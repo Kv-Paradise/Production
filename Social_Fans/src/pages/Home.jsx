@@ -1,7 +1,8 @@
 import React from 'react'
 import Hero from '../components/Hero'
 import Footer from '../components/Footer'
-import Feature from '../components/Feature'
+import ListingCard from '../components/Listingcard'
+
 
 const Home = () => {
   return (
@@ -10,7 +11,7 @@ const Home = () => {
         <Hero />
       </div>
       <div>
-        <Feature />
+        <ListingCard />
       </div>
       <footer><Footer /></footer>
     </div>

@@ -1,6 +1,7 @@
 import React from 'react'
 
-const Feature = () => {
+const ListingCard = () => {
+    const VITE_CURRENCY = import.meta.env.VITE_CURRENCY || "$";
     const cards = [
         {
             id: 1,
@@ -77,4 +78,4 @@ const Feature = () => {
     )
 }
 
-export default Feature
+export default ListingCard
