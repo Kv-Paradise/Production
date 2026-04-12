@@ -1,0 +1,27 @@
+import { createSlice } from '@reduxjs/toolkit';
+
+const chatSlice = createSlice({
+  name: 'chat',
+  inistalState: {
+    listing: null,
+    isOpen: false,
+    chatId:null,
+    },
+    reducers: {
+        setChat: (state, action) => {
+            state.listing = action.payload;
+            state.isOpen = true;
+            if(action.payload.chatId){
+                state.chatId = action.payload.chatId;
+            }
+        },
+        clearChat: (state) => {
+            state.listing
+            state.isOpen = false;
+            state.chatId = null;
+        }
+    }
+})
+
+export const { setChat, clearChat } = chatSlice.actions;
+export default chatSlice.reducer;
