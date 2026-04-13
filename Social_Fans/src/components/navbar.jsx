@@ -1,6 +1,9 @@
 import React from 'react'
 
 const navbar = () => {
+    const [mobileOpen, setMobileOpen] = React.useState(false);
+    const { user } = useUser();
+    const { openSignIn } = useClerk();
   return (
     <div>
          <nav className="flex flex-col items-center w-full" >
