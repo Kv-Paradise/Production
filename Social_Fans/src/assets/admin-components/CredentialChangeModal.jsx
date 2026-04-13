@@ -27,7 +27,9 @@ const CredentialChangeModal = ({ listing, onClose }) => {
     };
 
     useEffect(() => {
-        fetchCredential();
+        (async () => {
+            await fetchCredential();
+        })();
     }, []);
 
     return (

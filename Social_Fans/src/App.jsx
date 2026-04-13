@@ -9,6 +9,7 @@ import Myorder from './pages/Myorder'
 import ListingDetail from './pages/ListingDetail'
 import Loading from './pages/Loading'
 import { Show, SignInButton, SignUpButton, UserButton } from '@clerk/react'
+import ChatBox from './components/ChatBox'
 
 const App = () => {
   return (
@@ -24,6 +25,7 @@ const App = () => {
         <Route path='/my-orders' element={<Myorder />} />
         <Route path='/loading' element={<Loading />} />
       </Routes>
+      <ChatBox />
     </div>
   )
 }

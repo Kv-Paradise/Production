@@ -1,11 +1,11 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { dummmyListings } from "../../assets/assets";
+// import { dummmyListings } from "../../assets/assets";
 
 const listingSlice = createSlice({
     name: "listing",
     initialState: {
-        listings: dummyListings,
-        userListings: dummmyListings,
+        listings: [],
+        userListings: [],
         balance: {
             earned: 0,
             withdraw: 0,

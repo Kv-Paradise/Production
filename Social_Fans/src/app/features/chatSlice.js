@@ -2,7 +2,7 @@ import { createSlice } from '@reduxjs/toolkit';
 
 const chatSlice = createSlice({
   name: 'chat',
-  inistalState: {
+  initialState: {
     listing: null,
     isOpen: false,
     chatId:null,
@@ -16,7 +16,7 @@ const chatSlice = createSlice({
             }
         },
         clearChat: (state) => {
-            state.listing
+            state.listing = null;
             state.isOpen = false;
             state.chatId = null;
         }

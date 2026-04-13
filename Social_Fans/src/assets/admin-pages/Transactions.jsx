@@ -18,7 +18,9 @@ const Transactions = () => {
     };
 
     useEffect(() => {
-        getTransactions();
+        (async () => {
+            await getTransactions();
+        })();
     }, []);
 
     return loading ? (

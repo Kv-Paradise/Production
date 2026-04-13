@@ -28,7 +28,9 @@ const CredentialVerifyModal = ({ listing, onClose }) => {
     };
 
     useEffect(() => {
-        fetchCredential();
+        (async () => {
+            await fetchCredential();
+        })();
     }, []);
 
     return (

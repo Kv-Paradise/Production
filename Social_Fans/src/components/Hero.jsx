@@ -7,6 +7,7 @@ const Hero = () => {
     const { user } = useUser();
     const { openSignIn } = useClerk();
     const navigate = useNavigate();
+    const scrollIntoView = (x, y) => window.scrollTo(x, y);
     return (
         <>
             <style>

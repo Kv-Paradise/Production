@@ -37,7 +37,9 @@ const Dashboard = () => {
     };
 
     useEffect(() => {
-        fetchDashboardData();
+        (async () => {
+            await fetchDashboardData();
+        })();
     }, []);
 
     return loading ? (
