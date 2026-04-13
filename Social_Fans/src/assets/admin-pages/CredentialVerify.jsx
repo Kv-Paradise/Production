@@ -17,7 +17,9 @@ const CredentialVerify = () => {
     };
 
     useEffect(() => {
-        fetchAllUnverifiedListings();
+        (async () => {
+            await fetchAllUnverifiedListings();
+        })();
     }, []);
 
     return loading ? (

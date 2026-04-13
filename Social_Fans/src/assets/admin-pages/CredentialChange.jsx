@@ -17,7 +17,9 @@ const CredentialChange = () => {
     };
 
     useEffect(() => {
-        fetchAllUnchangedListings();
+        (async () => {
+            await fetchAllUnchangedListings();
+        })();
     }, []);
 
     return loading ? (

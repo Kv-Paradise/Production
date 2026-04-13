@@ -26,7 +26,9 @@ const AllListings = () => {
     };
 
     useEffect(() => {
-        fetchAllListings();
+        (async () => {
+            await fetchAllListings();
+        })();
     }, []);
 
     return loading ? (

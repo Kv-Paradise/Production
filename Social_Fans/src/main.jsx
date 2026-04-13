@@ -17,7 +17,7 @@ if (!PUBLISHABLE_KEY) {
 createRoot(document.getElementById('root')).render(
   <BrowserRouter>
     <Provider store={store}>
-      <ClerkProvider publishableKey={PUBLISHABLE_KEY} appearence={{Variable: {colorPrimary: '#4f46e5'}}}>
+      <ClerkProvider publishableKey={import.meta.env.VITE_CLERK_PUBLISHABLE_KEY}>
         <App />
       </ClerkProvider>
     </Provider>

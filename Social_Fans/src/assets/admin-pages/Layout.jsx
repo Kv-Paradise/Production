@@ -15,7 +15,9 @@ const Layout = () => {
     };
 
     useEffect(() => {
-            fetchIsAdmin();
+        (async () => {
+            await fetchIsAdmin();
+        })();
     }, []);
 
     if (isLoading) {

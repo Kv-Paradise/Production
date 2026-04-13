@@ -17,7 +17,9 @@ const Withdrawal = () => {
     };
 
     useEffect(() => {
-        getRequests();
+        (async () => {
+            await getRequests();
+        })();
     }, []);
 
     if (isLoading) {

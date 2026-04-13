@@ -1,5 +1,9 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate, useParams } from 'react-router-dom';
 import { setChat } from '../app/features/chatSlice';
+import { getProfileLink, platformIcons } from '../assets/assets';
+import { ArrowLeftIcon, ArrowUpRightFromSquareIcon, CheckCircle2, DollarSign, ChevronLeftIcon, ChevronRightIcon, Users, LineChart, Eye, MessageSquareMoreIcon, ShoppingBagIcon, Loader2Icon } from 'lucide-react';
 
 const ListingDetails = () => {
 
@@ -12,32 +16,35 @@ const ListingDetails = () => {
   const profileLink = listing && getProfileLink(listing.platform, listing.username)
 
   const {listingId} = useParams()
-  const {lisitings} = useSelector((state)=>state.listing)
+  const listings = useSelector((state)=>state.listing.listings)
 
-  const [current, setcurrent] = useState(0)
+  const [current, setCurrent] = useState(0)
   const images = listing?.images || []
 
-  const preSlide = () => setcurrent((prev) => (prev === 0 ? images.length - 1 : prev - 1))
-  const nextSlide = () => setcurrent((prev) => (prev === images.length - 1 ? 0 : prev + 1))
+  const preSlide = () => setCurrent((prev) => (prev === 0 ? images.length - 1 : prev - 1))
+  const nextSlide = () => setCurrent((prev) => (prev === images.length - 1 ? 0 : prev + 1))
 
-  const purchase  = async (params) => {
+  const purchaseAccount = async () => {
+    // TODO: implement purchase logic
+  };
 
-  }
   const loadChatbox = () => {
     dispatch(setChat({listing: listing}))
   }
 
   useEffect(()=>{
-    const listing = listings.find((listing)=>listing._id === listingId)
-    if(listing){
-      setListing(listing)
-    }
+    (async () => {
+      const listing = listings.find((listing)=>listing._id === listingId)
+      if(listing){
+        setListing(listing)
+      }
+    })();
   },[listingId, listings])
 
   return listing ? (
     <div classname='mx-auto min-h-screen px-6 md:px-16 lg:px-24 xl:px-32'>
         <button onClick={()=> navigate(-1)} className='flex item-center gap-2 text-slate-600 py-5'>
-          <ArrowLeftIcon ClassName='size-4'/> Go To Previous Page
+          <ArrowLeftIcon className='size-4'/> Go To Previous Page
         </button>
     
     <div className='flex items-start mx-md:flex-col gap-10'>

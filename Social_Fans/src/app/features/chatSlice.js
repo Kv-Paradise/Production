@@ -16,7 +16,7 @@ const chatSlice = createSlice({
             }
         },
         clearChat: (state) => {
-            state.listing
+            state.listing = null;
             state.isOpen = false;
             state.chatId = null;
         }

@@ -7,7 +7,7 @@ import { format } from 'date-fns'
 
 const ChatBox = () => {
 
-  const { listing, isOpen, chatId } = useSelector((state) => state.chat);
+  const { listing, isOpen } = useSelector((state) => state.chat);
   const dispatch = useDispatch()
 
   const user = { id: 'user_2' };
@@ -26,17 +26,21 @@ const ChatBox = () => {
 
   useEffect(() => {
     if (listing) {
-      fetchChat();
+      (async () => {
+        await fetchChat();
+      })();
     }
   }, [listing])
 
   useEffect(() => {
     if (!isOpen) {
-      setChat(null)
-      setMessages([])
-      setIsLoading(true)
-      setNewMessage("")
-      setIsSending(false)
+      setTimeout(() => {
+        setChat(null)
+        setMessages([])
+        setIsLoading(true)
+        setNewMessage("")
+        setIsSending(false)
+      }, 0);
     }
   }, [isOpen])
 
