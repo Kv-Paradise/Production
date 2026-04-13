@@ -1,80 +1,77 @@
 import React from 'react'
+import { BadgeCheck, LineChart, MapPin, User } from 'lucide-react'
+import { platformIcons } from '../assets/assets'
+import { useNavigate } from 'react-router-dom'
 
-const ListingCard = () => {
-    const VITE_CURRENCY = import.meta.env.VITE_CURRENCY || "$";
-    const cards = [
-        {
-            id: 1,
-            image: "https://assets.prebuiltui.com/images/components/feature-sections/ai-avatar-image1.png",
-            title: 'AI Character Maker',
-            description: 'Generate any character or images you want.',
-        },
-        {
-            id: 2,
-            image: "https://assets.prebuiltui.com/images/components/feature-sections/ai-avatar-image2.png",
-            title: 'AI Influencers',
-            description: 'Create a model or AI influencer to grow your brands.',
-        },
-        {
-            id: 3,
-            image: "https://assets.prebuiltui.com/images/components/feature-sections/ai-avatar-image3.png",
-            title: 'AI Paintings',
-            description: 'Draw or make a painting with the help of AI.',
-        },
-        {
-            id: 4,
-            image: "https://assets.prebuiltui.com/images/components/feature-sections/ai-avatar-image4.png",
-            title: 'AI Image Upscaler',
-            description: 'Upscale your low quality image to make it in high quality.',
-        },
-        
-    ]
+const ListingCard = ({ listing }) => {
+    const currency = import.meta.env.VITE_CURRENCY_SYMBOL || '$';
+    const navigate = useNavigate()
+
+    if (!listing) return null
+
     return (
-        <>
-            <style>
-                {`
-                    @import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
-                    *{
-                        font-family: "Poppins", sans-serif;
-                    }
-                `}
-            </style>
+        <div className='relative bg-white rounded-2x1 shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition'>
+            {/* Featured Banner */}
+            {listing.featured && (
+                <>
+                    <p className='py-1' />
+                    <div className='absolute top-0 left-0 w-full bg-gradiant-to-r from-pink-500 to-purple-500 text-white text-center text-xs font-semibold py-1 tracking-wide uppercase'>Featured</div>
+                </>
+            )}
 
-            <div className="bg-[#FAFAFA] py-7 px-4 flex flex-col items-center">
-                <div className="text-center mb-15">
-                    <h1 className="text-[40px] font-medium text-slate-900 mb-4">
-                        Explore what you can build
-                    </h1>
-                    <p className="text-base text-slate-600 max-w-md leading-relaxed">
-                        Production-ready AI tools and software designed to speed up your workflow.
-                    </p>
+            <div className='p-5 pt-8'>
+                {/* Header */}
+                <div className='flex items-center gap-3 mb-3'>
+                    {platformIcons[listing.platform]}
+
+                    <div className='flex flex-col'>
+                        <h2>{listing.title}</h2>
+                        <p>@{listing.username} - <span className='capitalize'>{listing.platform}</span></p>
+                    </div>
+                    {listing.verified && <BadgeCheck className='text-green-500 ml-auto w-5 h-5'/>}
                 </div>
-
-                <div className="flex flex-wrap items-center justify-center gap-6 max-w-6xl w-full">
-                    {cards.map((card) => (
-                        <div key={card.id} className="bg-white border border-zinc-200 rounded-lg overflow-hidden transition-all duration-300 cursor-pointer hover:-translate-y-2 hover:shadow-lg p-4 flex flex-col items-center">
-                            <img src={card.image} alt={card.title} className="w-full max-w-56 object-cover mb-6" />
-                            <div className="w-full max-w-56 flex flex-col h-full">
-                                <h3 className="text-base font-medium text-slate-900 mb-2">
-                                    {card.title}
-                                </h3>
-                                <p className="text-xs text-slate-700 leading-relaxed mb-3">
-                                    {card.description}
-                                </p>
-                                <div className='flex items-end justify-end'>
-                                    <button className="inline-flex items-center gap-2 bg-transparent border-0 text-slate-700 text-xs cursor-pointer p-0 hover:gap-2 group">
-                                        TRY NOW
-                                        <svg width="22" height="15" viewBox="0 0 22 15" fill="none" xmlns="http://www.w3.org/2000/svg" className="transition-transform duration-300 group-hover:translate-x-1">
-                                            <path d="M4.583 7.5h12.834M11 3.125 17.417 7.5 11 11.875" stroke="#314158" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                                        </svg>
-                                    </button>
-                                </div>
-                            </div>
+                {/* Stats */}
+                <div className='flex flex-wrap justify-between max-w-lg items-center gap-3 my-5'>
+                    <div className='flex items-center text-sm text-gray-600'>
+                        <User className='size-6 mr-1 text-gray-400'/>
+                        <span className='text-lg font-medium text-slate-800 mr-1.5'>{listing.followers_count?.toLocaleString()}</span> followers
+                    </div>
+                    {listing.engagement_rate && (
+                        <div className='flex items-center text-sm text-gray-600'>
+                           <Linechart className='size-6 mr-1 text-gray-400'/>
+                            <span className='text-lg font-medium text-slate-800 mr-1.5'>{listing.engagement_rate}%</span> engagement 
                         </div>
-                    ))}
+                    )}
                 </div>
+                 {/* Tags & Location */}
+                 <div className='flex items-center gap-3 mb-3'>
+                    <span className='text-xs font-medium bg-pink-100 text-pink-600 px-3 py-1 rounded-full capitalize'>{listing.niche}</span>
+                    {listing.country && (
+                        <div className='flex items-center text-gray-500 text-sm'>
+                            <MapPin className='size-6 mr-1 text-gray-400'/>
+                            {listing.country}
+                        </div>
+                    )}
+                 </div>
+                 {/* Description */}
+                 <p className='text-sm text-gray-600 mb-4 line-clamp-2'>{listing.description}</p>
+
+                 <hr className='my-5 border-gray-200'/>
+
+                 {/* footer */}
+                 <div className='flex items-center justify-between'>
+                     <div className='flex items-baseline'>
+                        <span className='text-2xl font-medium text-slate-800'>
+                            {currency}
+                            {listing.price?.toLocaleString()}
+                        </span>
+                     </div>
+                     <button onClick={() => { navigate(`/listing/${listing.id}`); window.scrollTo(0,0) }} className='px-7 py-3 bg-indigo-600 text-white text-sm rounded-lg hover:bg-indigo-700 transition'>
+                        More Details
+                     </button>
+                 </div>
             </div>
-        </>
+        </div>
     )
 }
 
