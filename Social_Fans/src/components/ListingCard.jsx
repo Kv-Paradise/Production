@@ -10,12 +10,12 @@ const ListingCard = ({ listing }) => {
     if (!listing) return null
 
     return (
-        <div className='relative bg-white rounded-2x1 shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition'>
+        <div className='relative bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition'>
             {/* Featured Banner */}
             {listing.featured && (
                 <>
                     <p className='py-1' />
-                    <div className='absolute top-0 left-0 w-full bg-gradiant-to-r from-pink-500 to-purple-500 text-white text-center text-xs font-semibold py-1 tracking-wide uppercase'>Featured</div>
+                    <div className='absolute top-0 left-0 w-full bg-gradient-to-r from-pink-500 to-purple-500 text-white text-center text-xs font-semibold py-1 tracking-wide uppercase'>Featured</div>
                 </>
             )}
 
@@ -25,8 +25,8 @@ const ListingCard = ({ listing }) => {
                     {platformIcons[listing.platform]}
 
                     <div className='flex flex-col'>
-                        <h2>{listing.title}</h2>
-                        <p>@{listing.username} - <span className='capitalize'>{listing.platform}</span></p>
+                        <h2 className='font-semibold text-gray-900'>{listing.title}</h2>
+                        <p className='text-sm text-gray-600'>@{listing.username} - <span className='capitalize'>{listing.platform}</span></p>
                     </div>
                     {listing.verified && <BadgeCheck className='text-green-500 ml-auto w-5 h-5'/>}
                 </div>
@@ -38,7 +38,7 @@ const ListingCard = ({ listing }) => {
                     </div>
                     {listing.engagement_rate && (
                         <div className='flex items-center text-sm text-gray-600'>
-                           <Linechart className='size-6 mr-1 text-gray-400'/>
+                           <LineChart className='size-6 mr-1 text-gray-400'/>
                             <span className='text-lg font-medium text-slate-800 mr-1.5'>{listing.engagement_rate}%</span> engagement 
                         </div>
                     )}
