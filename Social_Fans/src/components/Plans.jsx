@@ -8,8 +8,8 @@ const Plans = () => {
         <h2 className='text-4xl font-semibold text-gray-700'>Choose Your Plan</h2>
         <p className='text-gray-500 text-sm max-w-md mx-auto'>Start your free trial today and explore our premium features.</p>
       </div>
-      <div>
-        
+      <div className='mt-14'>
+        <PricingTable />
       </div>
     </div>
   )
