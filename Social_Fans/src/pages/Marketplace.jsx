@@ -15,6 +15,7 @@ const Marketplace = () => {
     platform: [],
     maxPrice: 100000,
     minFollowers: 0,
+    maxFollowers: Infinity,
     niche: null,
     verified: false,
     monetized: false,
@@ -23,7 +24,7 @@ const Marketplace = () => {
   const filteredListings = listings.filter(listing => {
     if (filters.platform.length > 0 && !filters.platform.includes(listing.platform)) return false
     if (listing.price > filters.maxPrice) return false
-    if (listing.followers < filters.minFollowers) return false
+    if (listing.followers_count < filters.minFollowers || listing.followers_count > filters.maxFollowers) return false
     if (filters.niche && listing.niche !== filters.niche) return false
     if (filters.verified && !listing.verified) return false
     if (filters.monetized && !listing.monetized) return false

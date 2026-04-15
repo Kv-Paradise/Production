@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 import { setChat } from '../app/features/chatSlice';
 import { getProfileLink, platformIcons } from '../assets/assets';
-import { ArrowLeftIcon, ArrowUpRightFromSquareIcon, CheckCircle2, DollarSign, ChevronLeftIcon, ChevronRightIcon, Users, LineChart, Eye, MessageSquareMoreIcon, ShoppingBagIcon, Loader2Icon } from 'lucide-react';
+import { ArrowLeftIcon, ArrowUpRightFromSquareIcon, CheckCircle2, DollarSign, ChevronLeftIcon, ChevronRightIcon, Users, LineChart, Eye, MessageSquareMoreIcon, ShoppingBagIcon, Loader2Icon, CalendarDays, MapPin } from 'lucide-react';
 
 const ListingDetails = () => {
 
@@ -34,7 +34,7 @@ const ListingDetails = () => {
 
   useEffect(()=>{
     (async () => {
-      const listing = listings.find((listing)=>listing._id === listingId)
+      const listing = listings.find((listing)=>listing.id === listingId)
       if(listing){
         setListing(listing)
       }
@@ -42,8 +42,8 @@ const ListingDetails = () => {
   },[listingId, listings])
 
   return listing ? (
-    <div classname='mx-auto min-h-screen px-6 md:px-16 lg:px-24 xl:px-32'>
-        <button onClick={()=> navigate(-1)} className='flex item-center gap-2 text-slate-600 py-5'>
+    <div className='mx-auto min-h-screen px-6 md:px-16 lg:px-24 xl:px-32'>
+        <button onClick={()=> navigate(-1)} className='flex items-center gap-2 text-slate-600 py-5'>
           <ArrowLeftIcon className='size-4'/> Go To Previous Page
         </button>
     
@@ -58,23 +58,23 @@ const ListingDetails = () => {
           <div className='flex items-start gap-3'>
             <div className='p-2 rounded-xl'>{platformIcons[listing.platform]}</div>
             <div>
-              <h2 classname='flex item-center gap-2 text-xl font-semibold text-gray-800'>{listing.title}
-              <link target='_blank' to={[profileLink]}>
+              <h2 className='flex items-center gap-2 text-xl font-semibold text-gray-800'>{listing.title}
+              <a target='_blank' href={profileLink} rel='noopener noreferrer'>
                <ArrowUpRightFromSquareIcon className='size-4 hover:text-indigo-500' />
-              </link>
+              </a>
               </h2>
               <p>
                 @{listing.username} • {listing.platform?.charAt(0).toUpperCase() + listing.platform?.slice(1)}
               </p>
               <div className='flex gap-2 mt-2'>
                 {listing.verified && (
-                  <span className='flex item-center text-xs bg-indigo-50 text-indigo-600 px-2 py-1 rounded-md'>
+                  <span className='flex items-center text-xs bg-indigo-50 text-indigo-600 px-2 py-1 rounded-md'>
                     <CheckCircle2 className='w-3 h-3 mr-1'/>
                     Verified
                   </span>
                 )}
                 {listing.monetized && (
-                  <span className='flex item-center text-xs bg-green-50 text-green-600 px-2 py-1 rounded-md'>
+                  <span className='flex items-center text-xs bg-green-50 text-green-600 px-2 py-1 rounded-md'>
                     <DollarSign className='w-3 h-3 mr-1'/>
                     Monetized
                   </span>
@@ -84,7 +84,7 @@ const ListingDetails = () => {
           </div>
 
           <div className='text-right'>
-            <h3 classname='text-2xl font-bold text-gray-800'>
+            <h3 className='text-2xl font-bold text-gray-800'>
               {currency}
               {listing.price?.toLocaleString()}
             </h3>
@@ -121,7 +121,7 @@ const ListingDetails = () => {
             {/* Dots Indicator */}
             <div className='absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2'>
               {images.map((_, index)=>(
-                <button onClick={()=> setCurrent(index)} key={index} className={'w-2.5 h-2.5 rounded-full ${current === index ? "bg-indigo-600" : "bg-gray-300"}'}/>
+                <button onClick={()=> setCurrent(index)} key={index} className={`w-2.5 h-2.5 rounded-full ${current === index ? "bg-indigo-600" : "bg-gray-300"}`}/>
               ))}
             </div>
            </div>
@@ -156,7 +156,7 @@ const ListingDetails = () => {
               <p className='text-xs text-gray-500'>Monthly Views</p>
             </div>
             <div>
-              <Calendar className='mx-auto text-gray-400 w-5 h-5 mb-1'/>
+              <CalendarDays className='mx-auto text-gray-400 w-5 h-5 mb-1'/>
               <p className='font-semibold text-gray-800'>
                 {new Date(listing.createdAt).toLocaleDateString()}
               </p>
@@ -185,7 +185,7 @@ const ListingDetails = () => {
             </div>
             <div>
               <p className='text-gray-500'>Primary Country</p>
-              <p className='font item-center font-medium'><Mapin className='size-4 mr-1 text-gray-400'/>{listing.country}</p>
+              <p className='font items-center font-medium'><MapPin className='size-4 mr-1 text-gray-400'/>{listing.country}</p>
             </div>
             <div>
               <p className='text-gray-500'>Audience Age</p>
@@ -242,7 +242,7 @@ const ListingDetails = () => {
     </div>
   ) : (
     <div className='h-screen flex justify-center items-center'>
-      <loader2Icon className='size-7 animate-spin text-indigo-600' />
+      <Loader2Icon className='size-7 animate-spin text-indigo-600' />
     </div>
 
   )

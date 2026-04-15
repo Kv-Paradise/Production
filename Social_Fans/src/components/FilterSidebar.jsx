@@ -37,6 +37,7 @@ const FilterSidebar = ({ showFilterPhone, setShowFilterPhone, filters, setFilter
             platform: [],
             maxPrice: 100000,
             minFollowers: 0,
+            maxFollowers: Infinity,
             verified: false,
             monetized: false,
             search: '',
@@ -133,12 +134,38 @@ const FilterSidebar = ({ showFilterPhone, setShowFilterPhone, filters, setFilter
                         <ChevronDown className={`size-4 transition-transform ${expandedSections.followers ? 'rotate-180' : ''}`} />
                     </button>
                     {expandedSections.followers && (
-                        <select value={filters.minFollowers?.toString() || "0"} onChange={(e) => onfilterChange({ ...filters, minFollowers: parseInt(e.target.value) || 0 })}
+                        <select value={filters.minFollowers?.toString() || "0"} onChange={(e) => {
+                            const value = e.target.value;
+                            let minFollowers = 0;
+                            let maxFollowers = Infinity;
+                            switch (value) {
+                                case "1000":
+                                    minFollowers = 1000;
+                                    maxFollowers = 10000;
+                                    break;
+                                case "10000":
+                                    minFollowers = 10000;
+                                    maxFollowers = 100000;
+                                    break;
+                                case "100000":
+                                    minFollowers = 100000;
+                                    maxFollowers = 1000000;
+                                    break;
+                                case "1000000":
+                                    minFollowers = 1000000;
+                                    maxFollowers = Infinity;
+                                    break;
+                                default:
+                                    minFollowers = 0;
+                                    maxFollowers = Infinity;
+                            }
+                            onfilterChange({ ...filters, minFollowers, maxFollowers });
+                        }}
                             className='w-full px-3 py-2 border border-gray-300 rounded-lg text-gray-700 outline-indigo-500'>
                             <option value="0">All Followers</option>
                             <option value="1000">1k - 10k</option>
                             <option value="10000">10k - 100k</option>
-                            <option value="100000">100k+</option>
+                            <option value="100000">100k - 1M</option>
                             <option value="1000000">1M+</option>
 
                         </select>
