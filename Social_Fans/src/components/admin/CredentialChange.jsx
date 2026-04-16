@@ -1,24 +1,24 @@
-import AdminTitle from '../../components/admin/AdminTitle';
+import AdminTitle from '../../assets/admin-components/AdminTitle';
 import { useEffect } from 'react';
 import { useState } from 'react';
-import CredentialVerifyModal from '../../components/admin/CredentialVerifyModal';
 import { Loader2Icon } from 'lucide-react';
+import CredentialChangeModal from '../../assets/admin-components/CredentialChangeModal';
 import { dummyListings } from '../../assets/assets';
 
-const CredentialVerify = () => {
+const CredentialChange = () => {
 
     const [listings, setListings] = useState([]);
     const [loading, setLoading] = useState(true);
     const [showModal, setShowModal] = useState(null);
 
-    const fetchAllUnverifiedListings = async () => {
+    const fetchAllUnchangedListings = async () => {
         setListings(dummyListings);
         setLoading(false);
     };
 
     useEffect(() => {
         (async () => {
-            await fetchAllUnverifiedListings();
+            await fetchAllUnchangedListings();
         })();
     }, []);
 
@@ -28,15 +28,14 @@ const CredentialVerify = () => {
         </div>
     ) : (
         <div className='h-full'>
-            {/* Table */}
             {listings.length === 0 ? (
                 <div className='flex flex-col items-center justify-center text-center text-gray-600 h-full'>
-                    <h3 className='text-2xl font-bold'>All Credentials Verified</h3>
-                    <p>No listings with unverified credentials found</p>
+                    <h3 className='text-2xl font-bold'>All Credentials Changed</h3>
+                    <p>No listings with unchanged credentials found</p>
                 </div>
             ) : (
                 <>
-                    <AdminTitle text1='Verify' text2=' Credentials' />
+                    <AdminTitle text1='Change' text2=' Credentials' />
                     <div className='mt-10 overflow-x-auto bg-white border border-gray-200 w-full max-w-5xl rounded-xl'>
                         <table className='w-full text-sm text-left  text-gray-700  '>
                             <thead className='text-xs uppercase border-b border-gray-200'>
@@ -59,7 +58,7 @@ const CredentialVerify = () => {
                                         <td className='px-4 py-3'>{listing.username}</td>
                                         <td className='px-4 py-3'>
                                             <button onClick={() => setShowModal(listing)} className='text-indigo-600 font-medium'>
-                                                Verify
+                                                change
                                             </button>
                                         </td>
                                     </tr>
@@ -67,10 +66,10 @@ const CredentialVerify = () => {
                             </tbody>
                         </table>
                         {showModal && (
-                            <CredentialVerifyModal
+                            <CredentialChangeModal
                                 listing={showModal}
                                 onClose={() => {
-                                    fetchAllUnverifiedListings();
+                                    fetchAllUnchangedListings();
                                     setShowModal(null);
                                 }}
                             />
@@ -82,4 +81,4 @@ const CredentialVerify = () => {
     );
 };
 
-export default CredentialVerify;
+export default CredentialChange;

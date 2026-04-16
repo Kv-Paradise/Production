@@ -8,8 +8,14 @@ import Messages from './pages/Messages'
 import Myorder from './pages/Myorder'
 import ListingDetail from './pages/ListingDetail'
 import Loading from './pages/Loading'
-import { Show, SignInButton, SignUpButton, UserButton } from '@clerk/react'
 import ChatBox from './components/ChatBox'
+import Layout from './components/admin/Layout'
+import Dashboard from './components/admin/Dashboard'
+import AllListings from './components/admin/AllListings'
+import CredentialChange from './components/admin/CredentialChange'
+import CredentialVerify from './components/admin/CredentialVerify'
+import Transactions from './components/admin/Transactions'
+import Withdrawal from './components/admin/Withdrawal'
 
 const App = () => {
   return (
@@ -24,6 +30,14 @@ const App = () => {
         <Route path='/messages' element={<Messages />} />
         <Route path='/my-orders' element={<Myorder />} />
         <Route path='/loading' element={<Loading />} />
+        <Route path='/admin' element={<Layout />}>
+          <Route index element={<Dashboard />} />
+          <Route path='verify-credentials' element={<CredentialVerify />} />
+          <Route path='change-credentials' element={<CredentialChange />} />
+          <Route path='list-listings' element={<AllListings />} />
+          <Route path='transactions' element={<Transactions />} />
+          <Route path='withdrawal' element={<Withdrawal />} />
+        </Route>
       </Routes>
       <ChatBox />
     </div>
