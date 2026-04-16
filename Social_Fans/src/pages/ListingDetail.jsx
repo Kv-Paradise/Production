@@ -208,7 +208,7 @@ const ListingDetails = () => {
         
       </div>
       {/* Seller Info & Purchase Options */}
-      <div className='bg-white min-w-full md:min-w-[370px] rounded-xl border border-gray-200 p-5 max-md:mb-10'>
+      <div className='bg-white min-w-full md:min-w-92.5 rounded-xl border border-gray-200 p-5 max-md:mb-10'>
         <h4 className='font-semibold text-gray-800 mb-4'>Seller Information</h4>
         <div className='flex items-center gap-3 mb-2'>
           <img src={listing.owner?.image} alt="seller image" className='size-10 rounded-full' />
