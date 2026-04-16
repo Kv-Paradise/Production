@@ -29,7 +29,7 @@ const ListingDetails = () => {
   };
 
   const loadChatbox = () => {
-    dispatch(setChat({listing: listing}))
+    dispatch(setChat(listing))
   }
 
   useEffect(()=>{

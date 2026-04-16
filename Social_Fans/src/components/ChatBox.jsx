@@ -1,12 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { X, Loader2Icon, Send } from 'lucide-react'
-// import { dummyChats } from '../assets/assets';
+import { dummyChats } from '../assets/assets';
 import { clearChat } from '../app/features/chatSlice';
 import { format } from 'date-fns'
 
 const ChatBox = () => {
-
   const { listing, isOpen } = useSelector((state) => state.chat);
   const dispatch = useDispatch()
 
@@ -19,13 +18,34 @@ const ChatBox = () => {
   const [isSending, setIsSending] = useState(false);
 
   const fetchChat = async () => {
-    // setChat(dummyChats[0]);
-    // setMessages(dummyChats[0].messages)
-    setIsLoading(false)
+    if (!listing) {
+      setChat(null);
+      setMessages([]);
+      setIsLoading(false);
+      return;
+    }
+
+    const matchedChat =
+      dummyChats.find((item) => item.listingId === listing.id) ??
+      dummyChats.find((item) => item.listing?.id === listing.id) ??
+      null;
+
+    const fallbackChat = {
+      id: listing.id,
+      listing,
+      ownerUser: listing.owner ?? null,
+      chatUser: null,
+      messages: [],
+    };
+
+    setChat(matchedChat ?? fallbackChat);
+    setMessages(matchedChat?.messages ?? []);
+    setIsLoading(false);
   }
 
   useEffect(() => {
     if (listing) {
+      setIsLoading(true);
       (async () => {
         await fetchChat();
       })();
@@ -52,19 +72,32 @@ const ChatBox = () => {
 
   const handleSendMessage = async (e) => {
     e.preventDefault();
-    if(!newMessage.trim() || isSending) return;
-    setMessages([...messages, {id: Date.now(), chatId: chat.id, sender_id: user.id, message: newMessage,createdAt: new Date()}]);    
-    setNewMessage("")
-    setIsSending(false)
+    if(!newMessage.trim() || isSending || !chat) return;
+
+    setIsSending(true);
+
+    setMessages((currentMessages) => [
+      ...currentMessages,
+      {
+        id: Date.now(),
+        chatId: chat.id,
+        sender_id: user.id,
+        message: newMessage.trim(),
+        createdAt: new Date().toISOString(),
+      },
+    ]);
+
+    setNewMessage("");
+    setIsSending(false);
   }
 
   if (!isOpen || !listing) return null;
 
   return (
-    <div className='fixed inset-0 bg-black/70 backdrop-blue bg-opacity-50 z-100 flex items-center justify-center sm:p-4'>
-      <div className='bg-white sm:rounded-lg shadow-2x1 w-full max-w-2x1 h-screen sm:h[600px] flex flex-col'>
+    <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-0 sm:p-4'>
+      <div className='flex h-screen w-full max-w-2xl flex-col bg-white shadow-2xl sm:h-[600px] sm:rounded-lg'>
         {/* Header */}
-        <div className='bg-gradiant-to-r from-indigo-600 to-indigo-400 text-white p-4 sm:rounded-t-lg flex items-center justify-between'>
+        <div className='flex items-center justify-between bg-gradient-to-r from-indigo-600 to-indigo-400 p-4 text-white sm:rounded-t-lg'>
           <div className='flex-1 min-w-0'>
             <h3 className='font-semibold text-lg truncate'>{listing?.title}</h3>
             <p className='text-sm text-indigo-100 truncate'>
@@ -119,7 +152,7 @@ const ChatBox = () => {
                     handleSendMessage(e)
                 }}
               }placeholder='Type your message...' className='flex-1 resize-none border border-gray-300 rounded-lg px-4 py-2 focus:outline-indigo-500 max-h-32' rows={1}/>
-                <button disabled={!newMessage.trim() || isSending} type='submit' className='bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg disabled:opacity-50 transition-colors'>
+                <button disabled={!newMessage.trim() || isSending} type='submit' className='rounded-lg bg-indigo-600 p-3 text-white transition-colors hover:bg-indigo-700 disabled:opacity-50'>
                   {isSending ? <Loader2Icon className="w-5 h-5 animate-spin" /> : <Send className='w-5 h-5' />}
                 </button>
               </div>
