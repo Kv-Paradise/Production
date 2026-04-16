@@ -1,12 +1,11 @@
 import React from 'react'
-import { useClerk, useUser, UserButton } from '@clerk/react'
-import { BoxIcon, GripIcon, ListCheckIcon, MenuIcon, MessageCircleCheckIcon } from 'lucide-react';
+import { BoxIcon, GripIcon, ListCheckIcon, MessageCircleCheckIcon } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 const Hero = () => {
     const [mobileOpen, setMobileOpen] = React.useState(false);
-    const { user } = useUser();
-    const { openSignIn } = useClerk();
+    const user = null;
     const navigate = useNavigate();
+    const openSignIn = () => navigate('/my-listings');
     const scrollIntoView = (x, y) => window.scrollTo(x, y);
     return (
         <>
@@ -77,14 +76,10 @@ const Hero = () => {
                                 </div>
                             ) : (
                                 <div className="flex gap-2">
-                                    <UserButton className="w-auto h-auto min-h-0 p-0" afterSignOutUrl="">
-                                        <UserButton.MenuItems>
-                                            <UserButton.Action label="Marketplace" labelIcon={<GripIcon size={16} />} onClick={() => navigate("/marketplace")} />
-                                            <UserButton.Action label="Messages" labelIcon={<MessageCircleCheckIcon size={16} />} onClick={() => navigate("/messages")} />
-                                            <UserButton.Action label="My Listing" labelIcon={<ListCheckIcon size={16} />} onClick={() => navigate("/my-listings")} />
-                                            <UserButton.Action label="My Order" labelIcon={<BoxIcon size={16} />} onClick={() => navigate('/my-orders')} />
-                                        </UserButton.MenuItems>
-                                    </UserButton>
+                                    <button onClick={() => navigate("/marketplace")} className="text-white/70 hover:text-white/80 text-sm">Marketplace</button>
+                                    <button onClick={() => navigate("/messages")} className="text-white/70 hover:text-white/80 text-sm">Messages</button>
+                                    <button onClick={() => navigate("/my-listings")} className="text-white/70 hover:text-white/80 text-sm">My Listing</button>
+                                    <button onClick={() => navigate("/my-orders")} className="text-white/70 hover:text-white/80 text-sm">My Order</button>
                                 </div>
                             )}
 

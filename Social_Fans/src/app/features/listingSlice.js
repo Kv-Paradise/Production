@@ -16,10 +16,17 @@ const listingSlice = createSlice({
     reducers: {
         setListings: (state, action) => {
             state.listings = action.payload;
+        },
+        toggleFeatured: (state, action) => {
+            const listingId = action.payload;
+            const updateFeatured = (listing) =>
+                listing.id === listingId ? { ...listing, featured: !listing.featured } : listing;
 
+            state.listings = state.listings.map(updateFeatured);
+            state.userListings = state.userListings.map(updateFeatured);
         }
     }
 });
 
-export const { setListings } = listingSlice.actions;
+export const { setListings, toggleFeatured } = listingSlice.actions;
 export default listingSlice.reducer;
