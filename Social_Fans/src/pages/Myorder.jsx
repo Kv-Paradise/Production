@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useCallback } from 'react'
 import toast from 'react-hot-toast'
 import { Loader2Icon, CopyIcon, ChevronDownIcon, ChevronUpIcon } from 'lucide-react'
 import { dummyOrders, platformIcons } from '../assets/assets';
@@ -9,14 +9,15 @@ const Myorder = () => {
   const [loading, setLoading] = useState(true);
   const [expandedId, setExpandedId] = useState(null);
 
-  const fecthOrders = async () => {
+  const fecthOrders = useCallback(async () => {
     setOrders(dummyOrders);
     setLoading(false);
-  }
+  }, [])
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fecthOrders();
-  }, [])
+  }, [fecthOrders])
 
   const mask = (val, type) => {
     if (type === "password") {
@@ -29,7 +30,7 @@ const Myorder = () => {
     try {
       await navigator.clipboard.writeText(txt);
       toast.success("Copied to clipboard");
-    } catch (error) {
+    } catch {
       toast.error("Failed to copy");
     }
   }

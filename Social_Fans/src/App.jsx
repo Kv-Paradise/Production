@@ -1,6 +1,6 @@
 import Home from './pages/Home'
 import React from 'react'
-import { Route, Routes } from 'react-router-dom'
+import { Route, Routes, useLocation } from 'react-router-dom'
 import Marketplace from './pages/Marketplace'
 import Mylisting from './pages/Mylisting'
 import Managelisting from './pages/Managelisting'
@@ -9,6 +9,7 @@ import Myorder from './pages/Myorder'
 import ListingDetail from './pages/ListingDetail'
 import Loading from './pages/Loading'
 import ChatBox from './components/ChatBox'
+import Navbar from './components/Navbar'
 import Layout from './components/admin/Layout'
 import Dashboard from './components/admin/Dashboard'
 import AllListings from './components/admin/AllListings'
@@ -18,8 +19,10 @@ import Transactions from './components/admin/Transactions'
 import Withdrawal from './components/admin/Withdrawal'
 
 const App = () => {
+  const { pathname } = useLocation();
   return (
     <div>
+      {!pathname.includes("/admin") && <Navbar />}
       <Routes>
         <Route path='/' element={<Home />} />
         <Route path='/marketplace' element={<Marketplace />} />

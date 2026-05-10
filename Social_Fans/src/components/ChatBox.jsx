@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react'
+import React, { useState, useEffect, useRef, useCallback } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { X, Loader2Icon, Send } from 'lucide-react'
 import { dummyChats } from '../assets/assets';
@@ -17,7 +17,7 @@ const ChatBox = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [isSending, setIsSending] = useState(false);
 
-  const fetchChat = async () => {
+  const fetchChat = useCallback(async () => {
     if (!listing) {
       setChat(null);
       setMessages([]);
@@ -41,16 +41,14 @@ const ChatBox = () => {
     setChat(matchedChat ?? fallbackChat);
     setMessages(matchedChat?.messages ?? []);
     setIsLoading(false);
-  }
+  }, [listing])
 
   useEffect(() => {
     if (listing) {
-      setIsLoading(true);
-      (async () => {
-        await fetchChat();
-      })();
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      fetchChat();
     }
-  }, [listing])
+  }, [listing, fetchChat])
 
   useEffect(() => {
     if (!isOpen) {

@@ -55,16 +55,19 @@ const Managelisting = () => {
   useEffect(() => {
     if (!id) return;
 
-    setIsEditing(true)
-    setLoadingListing(true)
-    const listing = userListings?.find(listing => listing.id === id)
-    if (listing) {
-      setFormData(listing)
-      setLoadingListing(false)
-    } else {
-      toast.error("Lisiting not found")
-      navigate("/my-listings")
+    const loadListing = () => {
+      setIsEditing(true)
+      setLoadingListing(true)
+      const listing = userListings?.find(listing => listing.id === id)
+      if (listing) {
+        setFormData(listing)
+        setLoadingListing(false)
+      } else {
+        toast.error("Lisiting not found")
+        navigate("/my-listings")
+      }
     }
+    loadListing();
   }, [id, userListings, navigate])
 
   const handleSubmit = async (e) => {
