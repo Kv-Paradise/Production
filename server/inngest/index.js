@@ -1,11 +1,12 @@
 import { Inngest } from "inngest";
+import { prisma } from "../db.js";
 
 // Create a client to send and receive events
 export const inngest = new Inngest({ id: "profile-marketplace" });
 
 // Your new function:
 const syncUserCreation = inngest.createFunction(
-    { id: "sync-user-from-clerk", triggers: [{ event: "clerk/user.created" }] },
+    { id: "sync-user-creation-from-clerk", triggers: [{ event: "clerk/user.created" }] },
     async ({ event }) => {
         const { data } = event;
 
@@ -69,7 +70,7 @@ const syncUserDeletion = inngest.createFunction(
 
 // Your new function:
 const syncUserUpdation = inngest.createFunction(
-    { id: "sync-user-from-clerk", triggers: [{ event: "clerk/user.updated" }] },
+    { id: "sync-user-update-from-clerk", triggers: [{ event: "clerk/user.updated" }] },
     async ({ event }) => {
         const { data } = event;
 
