@@ -1,6 +1,6 @@
 import { XIcon, CheckCircleIcon, BadgeInfoIcon, GlobeIcon, UserIcon } from "lucide-react";
 import { useEffect } from "react";
-import { formatDateUTC, formatNumber } from '../utils/formatDate';
+import { formatDateUTC, formatNumber } from '../../utils/formatDate';
 
 const ListingDetailsModal = ({ listing, onClose }) => {
     

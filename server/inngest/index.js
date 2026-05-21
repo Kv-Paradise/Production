@@ -45,13 +45,13 @@ if (!cache.inngest) {
       const { data } = event;
 
       const listings = await prisma.listing.findMany({
-        where: { ownerid: data.id },
+        where: { ownerId: data.id },
       });
       const chats = await prisma.chat.findMany({
-        where: { OR: [{ ownerid: data.id }, { chatUserid: data.id }] },
+        where: { OR: [{ ownerId: data.id }, { chatUserId: data.id }] },
       });
       const transactions = await prisma.transaction.findMany({
-        where: { userid: data.id },
+        where: { userId: data.id },
       });
 
       if (listings.length === 0 && chats.length === 0 && transactions.length === 0) {
@@ -60,8 +60,8 @@ if (!cache.inngest) {
         });
       } else {
         await prisma.listing.updateMany({
-          where: { ownerid: data.id },
-          data: { status: "Inactive" }
+          where: { ownerId: data.id },
+          data: { status: "inactive" }
         });
       }
     }

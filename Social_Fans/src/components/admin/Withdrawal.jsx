@@ -3,7 +3,7 @@ import { Loader2Icon } from 'lucide-react';
 import AdminTitle from '../../assets/admin-components/AdminTitle';
 import WithdrawalDetail from '../../assets/admin-components/WithdrawalDetail';
 import { dummyWithdrawalRequests } from '../../assets/assets';
-import { formatNumber } from '../utils/formatDate';
+import { formatNumber } from '../../utils/formatDate';
 
 const Withdrawal = () => {
     const currency = import.meta.env.VITE_CURRENCY || '$';

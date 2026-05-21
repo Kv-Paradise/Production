@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useEffect } from 'react';
 import ListingDetailsModal from '../../assets/admin-components/ListingDetailsModal';
 import { dummyListings } from '../../assets/assets';
-import { formatNumber } from '../utils/formatDate';
+import { formatNumber } from '../../utils/formatDate';
 
 const Dashboard = () => {
     const currency = import.meta.env.VITE_CURRENCY || '$';
