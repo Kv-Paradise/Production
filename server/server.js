@@ -1,17 +1,18 @@
 import express from 'express';
-import "dotenv/config";
+import { config } from 'dotenv';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
 import cors from 'cors';
 import { clerkMiddleware } from '@clerk/express';
 import { serve } from 'inngest/express';
 import { inngest, functions } from './inngest/index.js';
 
-const requiredEnv = [
-  'DATABASE_URL'
-];
+const __dirname = dirname(fileURLToPath(import.meta.url));
+config({ path: join(__dirname, '.env') });
 
-const missingEnv = requiredEnv.filter((key) => !process.env[key]);
-if (missingEnv.length > 0) {
-  throw new Error(`Missing required environment variables: ${missingEnv.join(', ')}`);
+const hasDatabaseUrl = Boolean(process.env.DATABASE_URL || process.env.DIRECT_URL);
+if (!hasDatabaseUrl) {
+  throw new Error('Missing required environment variables: DATABASE_URL or DIRECT_URL');
 }
 
 const app = express();
