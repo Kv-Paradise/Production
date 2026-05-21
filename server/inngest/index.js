@@ -11,58 +11,63 @@ if (!cache.inngest) {
     { id: "sync-user-creation-from-clerk", triggers: [{ event: "clerk/user.created" }] },
     async ({ event }) => {
       const { data } = event;
+      console.debug('[Inngest][sync-user-creation] event:', { id: event.id, name: event.name })
+      console.debug('[Inngest][sync-user-creation] data:', JSON.stringify(data))
 
-      const user = await prisma.user.findUnique({
-        where: { id: data.id }
-      });
+      try {
+        const id = data?.id
+        if (!id) throw new Error('Missing user id in event data')
 
-      if (user) {
-        await prisma.user.update({
-          where: { id: data.id },
-          data: {
-            email: data?.email_addresses[0]?.email_address,
-            name: data?.first_name + " " + data?.last_name || undefined,
-            image: data?.profile_image_url || undefined,
-          }
-        });
-        return;
-      }
+        const email = data?.email_addresses?.[0]?.email_address ?? ''
+        const name = [data?.first_name, data?.last_name].filter(Boolean).join(' ').trim() || ''
+        const image = data?.profile_image_url ?? ''
 
-      await prisma.user.create({
-        data: {
-          id: data.id,
-          email: data?.email_addresses[0]?.email_address,
-          name: data?.first_name + " " + data?.last_name || undefined,
-          image: data?.profile_image_url || undefined,
+        const user = await prisma.user.findUnique({ where: { id } })
+
+        if (user) {
+          const updated = await prisma.user.update({
+            where: { id },
+            data: { email, name, image },
+          })
+          console.info('[Inngest][sync-user-creation] updated user', updated.id)
+          return
         }
-      });
+
+        const created = await prisma.user.create({
+          data: { id, email, name, image },
+        })
+        console.info('[Inngest][sync-user-creation] created user', created.id)
+      } catch (err) {
+        console.error('[Inngest][sync-user-creation] error processing event', event.id, err)
+        throw err
+      }
     }
   );
 
   const syncUserDeletion = cache.inngest.createFunction(
     { id: "sync-user-deletion", triggers: [{ event: "clerk/user.deleted" }] },
     async ({ event }) => {
-      const { data } = event;
+      const { data } = event
+      console.debug('[Inngest][sync-user-deletion] event:', { id: event.id, name: event.name })
+      console.debug('[Inngest][sync-user-deletion] data:', JSON.stringify(data))
+      try {
+        const id = data?.id
+        if (!id) throw new Error('Missing user id in event data')
 
-      const listings = await prisma.listing.findMany({
-        where: { ownerId: data.id },
-      });
-      const chats = await prisma.chat.findMany({
-        where: { OR: [{ ownerId: data.id }, { chatUserId: data.id }] },
-      });
-      const transactions = await prisma.transaction.findMany({
-        where: { userId: data.id },
-      });
+        const listings = await prisma.listing.findMany({ where: { ownerId: id } })
+        const chats = await prisma.chat.findMany({ where: { OR: [{ ownerId: id }, { chatUserId: id }] } })
+        const transactions = await prisma.transaction.findMany({ where: { userId: id } })
 
-      if (listings.length === 0 && chats.length === 0 && transactions.length === 0) {
-        await prisma.user.delete({
-          where: { id: data.id }
-        });
-      } else {
-        await prisma.listing.updateMany({
-          where: { ownerId: data.id },
-          data: { status: "inactive" }
-        });
+        if (listings.length === 0 && chats.length === 0 && transactions.length === 0) {
+          await prisma.user.delete({ where: { id } })
+          console.info('[Inngest][sync-user-deletion] deleted user', id)
+        } else {
+          await prisma.listing.updateMany({ where: { ownerId: id }, data: { status: 'inactive' } })
+          console.info('[Inngest][sync-user-deletion] marked listings inactive for', id)
+        }
+      } catch (err) {
+        console.error('[Inngest][sync-user-deletion] error processing event', event.id, err)
+        throw err
       }
     }
   );
@@ -70,16 +75,23 @@ if (!cache.inngest) {
   const syncUserUpdation = cache.inngest.createFunction(
     { id: "sync-user-update-from-clerk", triggers: [{ event: "clerk/user.updated" }] },
     async ({ event }) => {
-      const { data } = event;
+      const { data } = event
+      console.debug('[Inngest][sync-user-update] event:', { id: event.id, name: event.name })
+      console.debug('[Inngest][sync-user-update] data:', JSON.stringify(data))
+      try {
+        const id = data?.id
+        if (!id) throw new Error('Missing user id in event data')
 
-      await prisma.user.update({
-        where: { id: data.id },
-        data: {
-          email: data?.email_addresses[0]?.email_address,
-          name: data?.first_name + " " + data?.last_name || undefined,
-          image: data?.profile_image_url || undefined,
-        }
-      });
+        const email = data?.email_addresses?.[0]?.email_address ?? undefined
+        const name = [data?.first_name, data?.last_name].filter(Boolean).join(' ').trim() || undefined
+        const image = data?.profile_image_url ?? undefined
+
+        const updated = await prisma.user.update({ where: { id }, data: { email, name, image } })
+        console.info('[Inngest][sync-user-update] updated user', updated.id)
+      } catch (err) {
+        console.error('[Inngest][sync-user-update] error processing event', event.id, err)
+        throw err
+      }
     }
   );
 
