@@ -3,6 +3,7 @@ import { Loader2Icon } from 'lucide-react';
 import AdminTitle from '../../assets/admin-components/AdminTitle';
 import WithdrawalDetail from '../../assets/admin-components/WithdrawalDetail';
 import { dummyWithdrawalRequests } from '../../assets/assets';
+import { formatNumber } from '../utils/formatDate';
 
 const Withdrawal = () => {
     const currency = import.meta.env.VITE_CURRENCY || '$';
@@ -61,7 +62,7 @@ const Withdrawal = () => {
                                         {req.user?.name}
                                     </td>
                                     <td className='px-4 py-3'>{req.user?.email}</td>
-                                    <td className='px-4 py-3 font-medium'>{currency}{req.amount.toLocaleString()}</td>
+                                    <td className='px-4 py-3 font-medium'>{currency}{formatNumber(req.amount)}</td>
                                     <td className='px-4 py-3'>{req.isWithdrawn ? <span className='text-green-600 font-medium'>Paid</span> : <span className='text-gray-500 font-medium'>Pending</span>}</td>
                                     <td className='px-4 py-3 text-center'>
                                         <button onClick={() => setSelectedRequest(req)} className='text-indigo-600 font-medium hover:underline'>

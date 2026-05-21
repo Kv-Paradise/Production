@@ -1,5 +1,6 @@
 import { XIcon, CheckCircleIcon, BadgeInfoIcon, GlobeIcon, UserIcon } from "lucide-react";
 import { useEffect } from "react";
+import { formatDateUTC, formatNumber } from '../utils/formatDate';
 
 const ListingDetailsModal = ({ listing, onClose }) => {
     
@@ -39,7 +40,7 @@ const ListingDetailsModal = ({ listing, onClose }) => {
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
                         <div className="p-3 border border-gray-200 rounded-lg">
                             <p className="font-medium">Followers</p>
-                            <p className="text-indigo-600 font-semibold">{listing.followers_count?.toLocaleString()}</p>
+                            <p className="text-indigo-600 font-semibold">{formatNumber(listing.followers_count)}</p>
                         </div>
                         <div className="p-3 border border-gray-200 rounded-lg">
                             <p className="font-medium">Engagement Rate</p>
@@ -47,7 +48,7 @@ const ListingDetailsModal = ({ listing, onClose }) => {
                         </div>
                         <div className="p-3 border border-gray-200 rounded-lg">
                             <p className="font-medium">Monthly Views</p>
-                            <p className="text-indigo-600 font-semibold">{listing.monthly_views?.toLocaleString()}</p>
+                            <p className="text-indigo-600 font-semibold">{formatNumber(listing.monthly_views)}</p>
                         </div>
                         <div className="p-3 border border-gray-200 rounded-lg">
                             <p className="font-medium">Niche</p>
@@ -119,9 +120,9 @@ const ListingDetailsModal = ({ listing, onClose }) => {
                     {/* Price Section */}
                     <div className="border-t border-gray-200 pt-3 mt-3 flex items-center justify-between">
                         <div className="flex items-center gap-2 text-sm text-gray-600">
-                            <GlobeIcon size={15} /> Listed on {new Date(listing.createdAt).toLocaleDateString()}
+                            <GlobeIcon size={15} /> Listed on {formatDateUTC(listing.createdAt)}
                         </div>
-                        <p className="text-lg font-semibold text-indigo-600">{currency}{listing.price?.toLocaleString()}</p>
+                        <p className="text-lg font-semibold text-indigo-600">{currency}{formatNumber(listing.price)}</p>
                     </div>
                 </div>
             </div>

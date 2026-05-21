@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react'
 import toast from 'react-hot-toast'
 import { Loader2Icon, CopyIcon, ChevronDownIcon, ChevronUpIcon } from 'lucide-react'
 import { dummyOrders, platformIcons } from '../assets/assets';
+import { formatDateUTC } from '../utils/formatDate';
 
 const Myorder = () => {
   const currency = import.meta.env.VITE_CURRENCY || "$";
@@ -99,7 +100,7 @@ const Myorder = () => {
                 </div>
                 <div className='text-right'>
                   <p className='text-lg font-semibold text-gray-900'>{currency}{order.amount}</p>
-                  <p className='text-sm text-gray-500'>{new Date(order.createdAt).toLocaleDateString()}</p>
+                  <p className='text-sm text-gray-500'>{formatDateUTC(order.createdAt)}</p>
                   <span className={`inline-block px-2 py-1 text-xs rounded-full ${order.isPaid ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700'}`}>
                     {order.isPaid ? 'Paid' : 'Pending'}
                   </span>

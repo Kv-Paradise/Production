@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import ListingDetailsModal from '../../assets/admin-components/ListingDetailsModal';
 import { Loader2Icon } from 'lucide-react';
 import { dummyOrders } from '../../assets/assets';
+import { formatDateTimeUTC } from '../../utils/formatDate';
 
 const Transactions = () => {
     const currency = import.meta.env.VITE_CURRENCY || '$';
@@ -53,7 +54,7 @@ const Transactions = () => {
                                     {currency}
                                     {t.amount}
                                 </td>
-                                <td className='px-4 py-3'>{new Date(t.createdAt).toLocaleString()}</td>
+                                <td className='px-4 py-3'>{formatDateTimeUTC(t.createdAt)}</td>
                                 <td className='px-4 py-3'>
                                     <button onClick={() => setShowModal(t.listing)} className='text-indigo-600 font-medium'>
                                         more details

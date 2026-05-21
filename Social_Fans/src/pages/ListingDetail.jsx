@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 import { setChat } from '../app/features/chatSlice';
 import { getProfileLink, platformIcons } from '../assets/assets';
+import { formatDateUTC, formatNumber } from '../utils/formatDate';
 import { ArrowLeftIcon, ArrowUpRightFromSquareIcon, CheckCircle2, DollarSign, ChevronLeftIcon, ChevronRightIcon, Users, LineChart, Eye, MessageSquareMoreIcon, ShoppingBagIcon, Loader2Icon, CalendarDays, MapPin } from 'lucide-react';
 
 const ListingDetails = () => {
@@ -86,7 +87,7 @@ const ListingDetails = () => {
           <div className='text-right'>
             <h3 className='text-2xl font-bold text-gray-800'>
               {currency}
-              {listing.price?.toLocaleString()}
+              {formatNumber(listing.price)}
             </h3>
             <p className='text-sm text-gray-500'>USD</p>
           </div>
@@ -137,7 +138,7 @@ const ListingDetails = () => {
             <div>
               <Users className='mx-auto text-gray-400 w-5 h-5 mb-1'/>
               <p className='font-semibold text-gray-800'>
-                {listing.followers_count?.toLocaleString()}
+                {formatNumber(listing.followers_count)}
               </p>
               <p className='text-xs text-gray-500'>Followers</p>
             </div>
@@ -151,14 +152,14 @@ const ListingDetails = () => {
             <div>
               <Eye className='mx-auto text-gray-400 w-5 h-5 mb-1'/>
               <p className='font-semibold text-gray-800'>
-                {listing.monthly_views?.toLocaleString()}
+                {formatNumber(listing.monthly_views)}
               </p>
               <p className='text-xs text-gray-500'>Monthly Views</p>
             </div>
             <div>
               <CalendarDays className='mx-auto text-gray-400 w-5 h-5 mb-1'/>
               <p className='font-semibold text-gray-800'>
-                {new Date(listing.createdAt).toLocaleDateString()}
+                {formatDateUTC(listing.createdAt)}
               </p>
               <p className='text-xs text-gray-500'>Listed</p>
             </div>
@@ -218,7 +219,7 @@ const ListingDetails = () => {
           </div>
         </div>
         <div className='flex items-center justify-between text-sm text-gray-600 mb-4'>
-          <p>Member Since <span className='font-medium'>{new Date(listing.owner?.createdAt).toLocaleDateString()}</span></p>
+          <p>Member Since <span className='font-medium'>{formatDateUTC(listing.owner?.createdAt)}</span></p>
         </div>
         <button onClick={loadChatbox} className='w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 transition text-sm font-medium flex items-center justify-center gap-2'>
           <MessageSquareMoreIcon className='size-4' /> Chat

@@ -1,5 +1,6 @@
 import toast from 'react-hot-toast';
 import { XIcon, CopyIcon } from 'lucide-react';
+import { formatDateTimeUTC, formatNumber } from '../../utils/formatDate';
 
 const WithdrawalDetail = ({ data, onClose }) => {
     const currency = import.meta.env.VITE_CURRENCY || '$';
@@ -34,11 +35,11 @@ const WithdrawalDetail = ({ data, onClose }) => {
                     <div className='grid grid-cols-2 gap-3'>
                         <div>
                             <p className='text-sm text-gray-500'>Amount</p>
-                            <p className='font-medium text-lg'>{currency}{data.amount.toLocaleString('en-IN')}</p>
+                            <p className='font-medium text-lg'>{currency}{formatNumber(data.amount)}</p>
                         </div>
                         <div>
                             <p className='text-sm text-gray-500'>Requested At</p>
-                            <p className='font-medium'>{new Date(data.createdAt).toLocaleString('en-IN')}</p>
+                            <p className='font-medium'>{formatDateTimeUTC(data.createdAt)}</p>
                         </div>
                     </div>
 

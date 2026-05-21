@@ -1,6 +1,7 @@
 import React from 'react'
 import { BadgeCheck, LineChart, MapPin, User } from 'lucide-react'
 import { platformIcons } from '../assets/assets'
+import { formatNumber } from '../utils/formatDate';
 import { useNavigate } from 'react-router-dom'
 
 const ListingCard = ({ listing }) => {
@@ -34,7 +35,7 @@ const ListingCard = ({ listing }) => {
                 <div className='flex flex-wrap justify-between max-w-lg items-center gap-3 my-5'>
                     <div className='flex items-center text-sm text-gray-600'>
                         <User className='size-6 mr-1 text-gray-400'/>
-                        <span className='text-lg font-medium text-slate-800 mr-1.5'>{listing.followers_count?.toLocaleString()}</span> followers
+                        <span className='text-lg font-medium text-slate-800 mr-1.5'>{formatNumber(listing.followers_count)}</span> followers
                     </div>
                     {listing.engagement_rate && (
                         <div className='flex items-center text-sm text-gray-600'>
@@ -63,7 +64,7 @@ const ListingCard = ({ listing }) => {
                      <div className='flex items-baseline'>
                         <span className='text-2xl font-medium text-slate-800'>
                             {currency}
-                            {listing.price?.toLocaleString()}
+                            {formatNumber(listing.price)}
                         </span>
                      </div>
                      <button onClick={() => { navigate(`/listing/${listing.id}`); window.scrollTo(0,0) }} className='px-7 py-3 bg-indigo-600 text-white text-sm rounded-lg hover:bg-indigo-700 transition'>

@@ -1,6 +1,7 @@
 import { ChevronDown, Filter, Section, X } from 'lucide-react'
 import React from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
+import { formatNumber } from '../utils/formatDate';
 
 const FilterSidebar = ({ showFilterPhone, setShowFilterPhone, filters, setFilters }) => {
     const currency = import.meta.env.VITE_CURRENCY || "$";
@@ -122,7 +123,7 @@ const FilterSidebar = ({ showFilterPhone, setShowFilterPhone, filters, setFilter
                             <input type="range" min="0" max="100000" value={filters.maxPrice || 100000} onChange={(e) => onfilterChange({ ...filters, maxPrice: parseInt(e.target.value) })} className='w-full h-2 bg-gray-200 rounded-lg appearnce-none cursor-pointer accent-indigo-600' />
                             <div className=' flex items-center justify-between text-sm text-gray-600'>
                                 <span>{currency} 0</span>
-                                <span>{currency} {(filters.maxPrice || 100000).toLocaleString()}</span>
+                                <span>{currency} {formatNumber(filters.maxPrice || 100000)}</span>
                             </div>
                         </div>
                     )}

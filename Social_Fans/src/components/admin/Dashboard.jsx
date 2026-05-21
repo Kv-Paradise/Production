@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useEffect } from 'react';
 import ListingDetailsModal from '../../assets/admin-components/ListingDetailsModal';
 import { dummyListings } from '../../assets/assets';
+import { formatNumber } from '../utils/formatDate';
 
 const Dashboard = () => {
     const currency = import.meta.env.VITE_CURRENCY || '$';
@@ -20,7 +21,7 @@ const Dashboard = () => {
 
     const dashboardCards = [
         { title: 'Total Listings', value: dashboardData.totalListings || '0', icon: ChartLineIcon },
-        { title: 'Total Revenue', value: currency + dashboardData.totalRevenue.toLocaleString() || '0', icon: CircleDollarSignIcon },
+        { title: 'Total Revenue', value: currency + formatNumber(dashboardData.totalRevenue) || '0', icon: CircleDollarSignIcon },
         { title: 'Active Listings', value: dashboardData.activeListings || '0', icon: ListIcon },
         { title: 'Total Users', value: dashboardData.totalUser || '0', icon: UsersIcon },
     ];
